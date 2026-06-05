@@ -1,0 +1,67 @@
+{
+    "description": "change right_shift+caps_lock to caps_lock, caps_lock to escape, ctrl+shift+k to esc+2+shift+k",
+    "manipulators": [
+        {
+            "from": {
+                "key_code": "caps_lock",
+                "modifiers": {
+                    "mandatory": [
+                        "right_shift"
+                    ]
+                }
+            },
+            "to": [
+                {
+                    "key_code": "caps_lock"
+                }
+            ],
+            "type": "basic"
+        },
+        {
+            "from": {
+                "key_code": "caps_lock"
+            },
+            "to": [
+                {
+                    "key_code": "escape"
+                }
+            ],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "bundle_identifiers": [
+                        "^com\\.microsoft\\.VSCode$"
+                    ],
+                    "type": "frontmost_application_unless"
+                }
+            ],
+            "from": {
+                "key_code": "k",
+                "modifiers": {
+                    "mandatory": [
+                        "command",
+                        "shift"
+                    ]
+                }
+            },
+            "to": [
+                {
+                    "key_code": "escape"
+                },
+                {
+                    "key_code": "2",
+                    "modifiers": []
+                },
+                {
+                    "key_code": "k",
+                    "modifiers": [
+                        "shift"
+                    ]
+                }
+            ],
+            "type": "basic"
+        }
+    ]
+}
